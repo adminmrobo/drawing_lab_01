@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "drawing_lab_01_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>绘画研究室 01 · 心情篇 第7部分 — 实战练习场</title>
+<meta name="description" content="在舞台（用姿势表演心情）、表情工坊（调整眉·嘴·眼）、灯光室（用光与触感营造氛围）、诊断台（找出失败原因）四个地方亲自操作，一起练习第1~6部分。">
+<meta property="og:type" content="article"><meta property="og:title" content="绘画研究室 01 · 心情篇 第7部分 — 实战练习场"><meta property="og:description" content="在舞台（用姿势表演心情）、表情工坊（调整眉·嘴·眼）、灯光室（用光与触感营造氛围）、诊断台（找出失败原因）四个地方亲自操作，一起练习第1~6部分。">
+<meta property="og:image" content="https://adminmrobo.github.io/drawing_lab_01/assets/og/og_07.jpg"><meta property="og:url" content="https://adminmrobo.github.io/drawing_lab_01/practice/index.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Ahn Sangsun">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/lab.css">
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body data-root="../">
+<div id="prog"></div>
+<nav class="top"><div class="row"><a class="logo" href="../index.html">绘画研究室 01 <i>· 心情篇</i></a><div class="links"><a href="#stage">舞台</a><a href="#faceshop">表情工坊</a><a href="#lightroom">灯光室</a><a href="#desk">诊断台</a><a href="#drill">练习题</a><a href="#wrap">总结</a></div></div></nav>
+<div class="cover"><div class="frame" data-img="cover_07"><img class="art" src="../assets/img/cover_07.webp" alt="研究室练习场 · 舞台·镜子·灯光·诊断桌" width="1600" height="900" fetchpriority="high" decoding="async"></div></div>
+<header class="hero"><div class="wrap"><span class="kicker">第7部分 · 最后一章</span><h1>实战练习场</h1>
+<p class="lead">在四个工作区亲自操作。<span style="color:var(--green)">绿色操作板</span>是给定的环境，<span style="color:var(--blue)">蓝色操作板</span>是你的决定。任务必须亲自操作才能判定。</p>
+<p class="byline">撰文 · 安尚善（M-Robo 有限公司 CEO） · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者介绍</a> · 2026-11-23 · v1.0</p></div></header>
+<section id="practice"><div class="wrap">
+<div class="tabs" role="tablist"><button type="button" data-t="stage">舞台</button><button type="button" data-t="faceshop">表情工坊</button><button type="button" data-t="lightroom">灯光室</button><button type="button" data-t="desk">诊断台</button></div>
+<div class="scene" id="stage"><h2>舞台 — 同一句台词，不同的心情</h2><div class="box"><b>상황</b> — 대사는 &quot;어떻게 할 거야?&quot; 하나입니다. 상황이 주어지면 시아의 자세(팔·몸·고개·어깨)를 정해 그 기분이 읽히게 만듭니다. 오른쪽 실루엣으로도 확인하세요.</div>
+<div class="panel"><div class="ph"><b>操作板</b><small>绿色 = 环境 · 蓝色 = 你的决定</small></div>
+<div class="ctrl ctl-env"><label>情境 <select name="sit"><option value="blame">责备 — 质问般</option><option value="worry">担心 — 怎么办</option><option value="joy">喜悦 — 兴奋</option><option value="relax">放松 — 悠闲</option><option value="anger">忍住怒气</option></select></label></div><div class="ctrl ctl-me"><label>手臂 <select name="arms"><option value="side" selected>手臂放下</option><option value="hips">叉腰</option><option value="cross">抱臂</option><option value="chest">双手放胸前</option><option value="back">背手</option><option value="headback">脑后交握</option><option value="chin">托腮</option><option value="up">双臂高举</option><option value="fists">握拳放下</option><option value="face">双手遮脸</option></select></label><label>身体前倾(°) <input type="range" name="lean" min="-10" max="20" step="1" value="0"></label><label>头部倾斜（°） <input type="range" name="roll" min="-20" max="20" step="1" value="0"></label><label>低头 ↔ 抬头 <input type="range" name="pitch" min="-10" max="10" step="1" value="0"></label><label>耸肩 <input type="range" name="sup" min="0" max="10" step="1" value="0"></label></div>
+<div class="board" aria-live="polite"></div>
+<div class="pair"><div class="g1"></div><div class="g2"></div></div>
+<div class="talk"></div>
+<h4>任务</h4><ol class="missions"><li>상황 &#x27;비난&#x27;에서 &#x27;비난·어이없음&#x27;으로 읽히게 하기</li><li>상황 &#x27;걱정&#x27;을 고개 숙임(−3 이하)과 가슴 앞 두 손으로 만들기</li><li>상황 &#x27;기쁨&#x27;에서 어깨를 6 이상 올려 기쁨을 키우기</li></ol></div>
+<p class="muted">回顾学过的内容：<a href="../01_body_mood.html#s1">第1部分第1阶段 剪影</a> · <a href="../01_body_mood.html#s2">第1部分第2阶段 头·颈·肩</a></p></div>
+<div class="scene" id="faceshop"><h2>表情工坊 — 猜中目标情绪</h2><div class="box"><b>情境</b> — 给出目标情绪。设定茉雅的眉·嘴·眼·瞳孔数值，使其与目标相似度达到80%以上。</div>
+<div class="panel"><div class="ph"><b>操作板</b><small>绿色 = 环境 · 蓝色 = 你的决定</small></div>
+<div class="ctrl ctl-env"><label>目标情绪 <select name="target"><option value="joy">喜 喜悦</option><option value="anger">怒 愤怒</option><option value="sad">哀 悲伤</option><option value="ease">楽 放松</option><option value="surprise">驚 惊讶</option><option value="blank">虚 发呆</option></select></label></div><div class="ctrl ctl-me"><label>眉毛内侧（− 下压 ~ + 上扬） <input type="range" name="brow" min="-10" max="10" step="1" value="0"></label><label>嘴角（− 下压 ~ + 上扬） <input type="range" name="mouth" min="-10" max="10" step="1" value="0"></label><label>张嘴 <input type="range" name="open" min="0" max="10" step="1" value="0"></label><label>睁眼程度 <input type="range" name="eye" min="0" max="15" step="1" value="10"></label><label>瞳孔大小 <input type="range" name="pupil" min="3" max="11" step="1" value="10"></label></div>
+<div class="board" aria-live="polite"></div>
+<div class="pair"><div class="g1"></div><div class="g2"></div></div>
+<div class="talk"></div>
+<h4>任务</h4><ol class="missions"><li>喜 喜悦达到80%以上</li><li>怒 愤怒达到80%以上</li><li>驚 惊讶达到80%以上（瞳孔要小）</li></ol></div>
+<p class="muted">回顾学过的内容：<a href="../02_six_emotions.html#s1">第2部分第1阶段 眉与嘴</a> · <a href="../02_six_emotions.html#s3">第2部分第3阶段 惊讶</a> · <a href="../03_eyes.html#s4">第3部分第4阶段 各种心情的眼睛</a></p></div>
+<div class="scene" id="lightroom"><h2>灯光室 — 用光与触感调出氛围</h2><div class="box"><b>情境</b> — 给出场景。小春的表情会随场景变化。选择光的方向·强度·轮廓光与心情触感，营造场景氛围。</div>
+<div class="panel"><div class="ph"><b>操作板</b><small>绿色 = 环境 · 蓝色 = 你的决定</small></div>
+<div class="ctrl ctl-env"><label>场景 <select name="scene"><option value="mystery">意味深长 — 反转场景</option><option value="warm">温暖的喜悦</option><option value="horror">毛骨悚然 — 鬼故事</option><option value="gloom">消沉 — 失败消息</option></select></label></div><div class="ctrl ctl-me"><label>光方向 <select name="dir"><option value="ul">左上</option><option value="top">正上</option><option value="side">正侧</option><option value="bottom">正下</option><option value="back">正后方（逆光）</option></select></label><label>光强度 <input type="range" name="k" min="0" max="10" step="1" value="6"></label><label>轮廓光 <input type="range" name="rim" min="0" max="10" step="1" value="0"></label><label><input type="checkbox" name="red"> 红色斜线</label><label><input type="checkbox" name="blue"> 竖线</label><label><input type="checkbox" name="shade"> 脸上阴影</label></div>
+<div class="board" aria-live="polite"></div>
+<div class="pair"><div class="g1"></div><div class="g2"></div></div>
+<div class="talk"></div>
+<h4>任务</h4><ol class="missions"><li>&#x27;의미심장&#x27; 장면 맞추기(역광 + 테두리 빛)</li><li>&#x27;섬뜩함&#x27; 장면 맞추기</li><li>&#x27;따뜻한 기쁨&#x27;과 &#x27;침울&#x27;을 둘 다 맞추기</li></ol></div>
+<p class="muted">回顾学过的内容：<a href="../04_light_mood.html#s1">第4部分第1阶段 光的方向</a> · <a href="../04_light_mood.html#s3">第4部分第3阶段 逆光</a> · <a href="../04_light_mood.html#s4">第4部分第4阶段 心情触感</a></p></div>
+<div class="scene" id="desk"><h2>诊断台 — 猜出原因</h2><div class="box"><b>情境</b> — 表情画失败的症状会逐一出现。请选择原因。顺序：身体 → 眉·嘴 → 眼 → 光·触感 → 文本·遮挡区域。</div>
+<div class="panel"><div class="ph"><b>操作板</b><small>绿色 = 环境 · 蓝色 = 你的决定</small></div>
+<div class="ctrl ctl-env"><span class="hint">环境：症状随机出现。</span></div><div class="ctrl ctl-me"><div style="width:100%"><p class="sym" style="font-weight:600"></p><div class="opts deskopts"></div></div></div>
+<div class="board" aria-live="polite"></div>
+<div class="pair"><div class="g1"></div><div class="g2"></div></div>
+<div class="talk"></div>
+<h4>任务</h4><ol class="missions"><li>连续答对3次</li><li>8种原因每种至少猜中一次</li><li>不答错，猜中5次</li></ol></div>
+<p class="muted">回顾学过的内容：<a href="../06_failure_lab.html#s1">第6部分 诊断步骤</a> · <a href="../06_failure_lab.html#fails">第6部分 八种失败</a></p></div>
+</div></section><section class="room" id="drill"><div class="wrap"><div class="roomno">第7部分 · 练习题</div><h2>提示词练习作业——亲手写两次</h2>
+<div class="box"><p>如果“亲自制作”是比较已生成提示词的实践，那么练习作业则是<b>你亲自写句子并拼接</b>的练习。按步骤依次操作，最后对照<b>预期结果图</b>，用核对表检查。</p>
+<ol style="margin:6px 0 0;padding-left:20px"><li>新建对话，在“附件”中上传所列的参考图。</li><li>把第 1 步的句子粘贴进去生成；下一步<b>接在同一对话里</b>（只有标注“新对话”的步骤才新开对话）。</li><li>一次只改一处。构图走样时，就补上“Keep the same framing”。</li><li>不必与预期结果完全一样。核对表中的三项都满足即为成功。</li></ol>
+<p class="hint" style="margin-top:8px">下载参考图：<a href="../assets/refs/haru_anime_base.png" download>haru_anime_base</a> · <a href="../assets/refs/sia_anime_base.png" download>sia_anime_base</a> · <a href="../assets/refs/moa_anime_base.png" download>moa_anime_base</a> · <a href="../assets/refs/haru_sheet.png" download>haru_sheet</a> · <a href="../assets/refs/sia_sheet.png" download>sia_sheet</a> · <a href="../assets/refs/moa_sheet.png" download>moa_sheet</a> · <a href="../assets/refs/doctor_sheet.png" download>doctor_sheet</a> · <a href="../assets/refs/fruitfly_sprites_6.png" download>fruitfly_sprites_6</a> · <a href="../assets/refs/jupanbot_ref_genspark_v0.png" download>jupanbot_ref_genspark_v0</a> · <a href="../assets/refs/pixel_style_ref_prev_cover.png" download>pixel_style_ref_prev_cover</a></p></div><div class="failcard" id="drill1"><h3>练习1 · 把舞台上定好的姿势写成文字</h3>
+<p class="muted">难度实战 · 约需20分钟 · 原理：<a href="#stage">舞台</a> · <a href="../01_body_mood.html#s1">第1部分 剪影</a></p><p>연습장 무대에서 &#x27;걱정&#x27; 미션을 깬 자세(가슴 앞 두 손, 고개 숙임, 몸 앞기울기)를 그대로 몸 조각 문장으로 옮겨 시아의 전신을 만듭니다.</p>
+<p class="hint">附件：refs/sia_anime_base.png, refs/sia_sheet.png</p><h4>跟着做</h4><ol><li><p style="margin:4px 0">记下舞台上完成任务时的数值。例如：手臂 = 胸前双手，身体前倾6°，头倾斜6°，低头−5，肩抬3。</p></li><li><p style="margin:4px 0">把数值换成词语，写成文本。</p><div class="promptbox"><pre>Full body of Sia from the attached reference.
+Body: both hands held together in front of her chest, upper body leaning slightly forward, head tilted a little to one side and lowered, shoulders slightly raised.
+Face: inner eyebrows raised, lips slightly pressed, eyes looking down to the side.
+Mood: worried, asking &#x27;What should we do...?&#x27;
+Lighting: soft light from the upper left with a faint shadow over the eyes.
+Match the attached reference exactly (face, hair, colors, accessories). An adult woman in her early twenties, adult proportions. No text, no logos.</pre><button type="button" class="btn copy">复制</button></div></li><li><p style="margin:4px 0">把结果与舞台画面的剪影并排放在一起，看看是否读出同样的心情。</p></li></ol>
+<div class="pair"><div><h4>预期结果</h4><p>应与舞台画面姿势相同，只看剪影就能读出担心。这是练习场数值变成身体拼图文本的结果。</p><h4>核对表</h4><ol><li>与舞台上定好的姿势相同吗</li><li>只看剪影能读出担心吗</li><li>是否保持了黑发·无装饰·灰色眼睛</li></ol></div><div><figure class="art tall" data-img="d7_stage_to_prompt"><img src="../assets/img/d7_stage_to_prompt.webp" alt="双手在胸前合拢、低头担心的西娅全身" loading="lazy" decoding="async"><figcaption>第一次结果 — 效果较弱的图</figcaption></figure></div></div>
+<p style="background:#fff7ec;border-left:4px solid var(--orange);padding:8px 12px;border-radius:6px">第一次结果：生成了胸前双手交握的西娅全身，剪影也与舞台画面相似。不过脸比较平静，担心感较弱，身体也几乎没有前倾。可以再加上 &#x27;upper body leaning forward&#x27; 和眉毛的句子试试。</p><div class="pair" style="margin-top:12px"><div><h4>再次尝试 — 第二次结果所用的提示词</h4><p class="hint">上次不足之处：姿势对了，但脸平静，身体没有前倾 · 附件：refs/sia_anime_base.png、refs/sia_sheet.png</p><div class="promptbox"><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions.
+Match the attached reference images exactly (face, hair, colors, accessories). All characters are adults in their early twenties (the Professor is an adult man in his thirties, normal proportions, not chibi); modest outfits exactly as described.
+Full body of Sia (adult maid intern, long straight jet-black hair, no headdress, gray eyes, small silver earrings), wearing charcoal-black long-sleeved maid dress, large gray bow at the collar, long white frilled apron, clearly worried, asking &#x27;What should we do...?&#x27;.
+Body: upper body visibly leaning forward from the hips, both hands clasped tightly together in front of her chest, head tilted to one side and lowered, shoulders raised and tense, knees slightly together.
+Face: inner eyebrows raised high and drawn together, lips pressed and slightly downturned, eyes looking down to the side, a small sweat drop near the temple.
+Soft light from the upper left with a faint shadow over the eyes. Plain off-white background.
+No text, no letters, no numbers, no speech bubbles, no logos, no watermark, no revealing clothing, not childlike, no school uniform, not resembling any famous anime character.</pre><button type="button" class="btn copy">复制</button></div></div>
+<div><figure class="art tall" data-img="d7_stage_to_prompt_retry"><img src="../assets/img/d7_stage_to_prompt_retry.webp" alt="第二次结果（部分成功）— 再次尝试的图" loading="lazy" decoding="async"><figcaption>第二次结果（部分成功）</figcaption></figure></div></div>
+<p style="background:#ecf7ef;border-left:4px solid var(--green);padding:8px 12px;border-radius:6px">第二次结果（部分成功）：低头更深，双手紧握，比第一次更能读出担心。但从腰部前倾的姿势仍几乎没有出现，汗珠也没有了。</p><div class="pair" style="margin-top:12px"><div><h4>再次尝试 — 第三次结果所用的提示词</h4><p class="hint">上次不足之处：第二次仍未出现从腰部前倾的姿势 → 改为侧面视角 · 附件：refs/sia_anime_base.png、refs/sia_sheet.png</p><div class="promptbox"><pre>Illustration, vertical 2:3.
+Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions.
+Match the attached reference images exactly (face, hair, colors, accessories). All characters are adults in their early twenties (the Professor is an adult man in his thirties, normal proportions, not chibi); modest outfits exactly as described.
+SIDE VIEW (profile, facing the viewer&#x27;s left), knees up, of Sia (adult maid intern, long straight jet-black hair, no headdress, gray eyes, small silver earrings), wearing charcoal-black long-sleeved maid dress, large gray bow at the collar, long white frilled apron, clearly worried.
+Her upper body is bent forward from the hips at about 20 degrees, so her head is clearly in front of her feet; her back is gently rounded; both hands are clasped tightly in front of her chest; her head is lowered; her shoulders are raised and tense.
+Face (seen in profile): inner eyebrow raised, lips pressed, eyes looking down, a small sweat drop near the temple.
+Soft light from the upper left. Plain off-white background.
+No text, no letters, no numbers, no speech bubbles, no logos, no watermark, no revealing clothing, not childlike, no school uniform, not resembling any famous anime character.</pre><button type="button" class="btn copy">复制</button></div></div>
+<div><figure class="art tall" data-img="d7_stage_to_prompt_retry2"><img src="../assets/img/d7_stage_to_prompt_retry2.webp" alt="第三次结果（成功）— 再次尝试的图" loading="lazy" decoding="async"><figcaption>第三次结果（成功）</figcaption></figure></div></div>
+<p style="background:#ecf7ef;border-left:4px solid var(--green);padding:8px 12px;border-radius:6px">3차 결과(성공): 정면 대신 옆모습(SIDE VIEW)으로 바꾸자, 허리부터 앞으로 숙여 머리가 발보다 앞에 나온 자세가 분명히 보이고 관자놀이의 땀방울도 생겼습니다. 정면에서는 앞으로 숙인 깊이가 잘 보이지 않아 도구가 무시했던 것입니다. 자세가 안 나오면 &#x27;보이는 방향&#x27;부터 바꿔 보세요.</p><h4>常见失误与修正方法</h4><ul><li><b>把数字直接写进句子</b> → 工具难以理解 &#x27;6°&#x27;。要改成 &#x27;slightly&#x27;、&#x27;a little&#x27; 这样的词语。</li><li><b>姿势对了但表情太亮</b> → 同时加入脸部一行。身体和脸必须说同样的话。</li></ul></div><div class="failcard" id="drill2"><h3>练习2 · 把灯光室的场景写成文本 — 温暖的喜悦</h3>
+<p class="muted">难度实战 · 约需20分钟 · 原理：<a href="#lightroom">灯光室</a> · <a href="../04_light_mood.html#s4">第4部分 心情触感</a></p><p>연습장 조명실에서 &#x27;따뜻한 기쁨&#x27; 장면을 맞춘 선택(왼쪽 위 빛, 붉은 빗금, 세로선 없음)을 빛 조각과 터치 문장으로 옮깁니다.</p>
+<p class="hint">附件：refs/haru_anime_base.png，refs/haru_sheet.png</p><h4>跟着做</h4><ol><li><p style="margin:4px 0">记下灯光室中做出的选择：光 = 左上，强度6，开启红晕，关闭竖线与脸部阴影。</p></li><li><p style="margin:4px 0">把选择转成文本。</p><div class="promptbox"><pre>Upper body portrait of Haru from the attached reference, laughing happily after hearing good news, eyes closed in upward arcs, hands clasped near the chest, shoulders raised.
+Lighting: soft warm light from the upper left.
+Touch: short red diagonal blush lines only on the cheeks; no blue lines, no shadow over the eyes.
+Match the attached reference exactly (face, hair, colors, accessories). An adult woman in her early twenties, adult proportions. No text, no logos.</pre><button type="button" class="btn copy">复制</button></div></li><li><p style="margin:4px 0">如果红晕蔓延到整张脸，就只调整位置。</p><div class="promptbox"><pre>Same image. Change only: keep the blush lines small and only on the cheeks. Keep everything else.</pre><button type="button" class="btn copy">复制</button></div></li></ol>
+<div class="pair"><div><h4>预期结果</h4><p>빛은 부드럽고 따뜻하며, 붉은 기는 볼에만 작게 있어야 합니다. 세로선이나 눈 위 그늘이 없어야 &#x27;따뜻한 기쁨&#x27;으로 읽힙니다.</p><h4>核对表</h4><ol><li>光是否从左上柔和地照来</li><li>红晕是否只在脸颊上少量</li><li>笑眼是否向上弯起</li></ol></div><div><figure class="art tall" data-img="d7_lightroom_warm"><img src="../assets/img/d7_lightroom_warm.webp" alt="因好消息而微笑的小春 — 左上的温暖光线，脸颊上的短红晕，眼睛向上弯起的画面" loading="lazy" decoding="async"><figcaption>预期结果 — 用 Genspark 生成的实际图</figcaption></figure></div></div>
+<p style="background:#fff7ec;border-left:4px solid var(--orange);padding:8px 12px;border-radius:6px">실제 결과: 예상대로 나왔습니다. 위로 볼록하게 감긴 웃는 눈, 볼에만 있는 붉은 기, 부드러운 왼쪽 위 빛으로 &#x27;따뜻한 기쁨&#x27;이 읽힙니다. 붉은 기는 빗금보다 둥근 홍조로 나왔습니다.</p><h4>常见失误与修正方法</h4><ul><li><b>整张脸都变红</b> → 加上 &#x27;only on the cheeks&#x27; 和 &#x27;small&#x27;。</li><li><b>竖线一起进来，显得很吓人</b> → 一定要写上 &#x27;no blue lines&#x27;。笔触按约定每种情绪只用一种。</li></ul></div></div></section><section id="wrap"><div class="wrap"><h2>总结 — 把四个工作区合在一起</h2>
+<div class="box"><p>在舞台上定好的姿势成为表情文本的“身体”拼图，表情工坊的数值成为“脸”与“眼”拼图以及VFX表情数值，灯光室的选择成为“光”拼图。在诊断台找出的错误原因，大多是前面三处之一缺失。心情绘画归根结底是一份记录：<b>身体决定方向，脸与眼区分情绪，光线增添氛围</b>。</p>
+<p><b>用于实际绘画</b> — 在第5部分第1阶段的实验中组装表情文本，放入图像生成AI试一试。结果可以用各部分的“用提示词亲自制作”确认表检查：<a href="../01_body_mood.html#make">第1部分</a> · <a href="../02_six_emotions.html#make">第2部分</a> · <a href="../03_eyes.html#make">第3部分</a> · <a href="../04_light_mood.html#make">第4部分</a> · <a href="../05_ai_vfx.html#make">第5部分</a> · <a href="../06_failure_lab.html#make">第6部分</a></p>
+<p class="hint">注意：本练习场中的心情判定、相似度分数、氛围判定，是为了展示原理而大幅简化的规则。分数仅为教学示例；实际绘画中，场景的前后关系与角色设定会共同决定心情。</p></div>
+<div class="next"><a href="../06_failure_lab.html">← 第6部分 失败案例实验室</a><a href="../index.html">回到目录</a></div></div></section>
+<section id="kg"><div class="wrap"><h2>知识索引——查找本页的词</h2>
+<p class="muted">汇总了本页出现的概念、方法、比喻与用途。可以搜索，并通过“查看说明”返回正文。</p><div id="kg-mount"></div></div></section>
+<section id="export"><div class="wrap"><h2>下载本体·文献包</h2>
+<p class="muted">将知识索引连同出处一并下载为文件。文献管理用 BibTeX·RIS，本体编辑用 Turtle，图形工具用 CSV，合并多页用 kg.json。</p><div id="export-mount"></div></div></section>
+<script type="application/json" id="kg-raw">{"version": "1.3", "page": "practice_index", "series": "그리기 연구실 01 · 기분 편", "nodes": [{"id": "lab:application/practice", "type": "Application", "label": {"ko": "실전 연습장", "en": "Practice simulator", "zh": "实战练习场"}, "page": "practice/index.html", "anchor": "#stage", "definition": {"ko": "무대·표정 공방·조명실·진단 데스크", "zh": "舞台·表情工坊·灯光室·诊断台"}, "source": "lab:work/drawing_lab_01", "domain": ["art"]}], "edges": []}</script>
+<script type="application/ld+json" id="kg-ld">{"@context": {"@vocab": "urn:lab:", "skos": "http://www.w3.org/2004/02/skos/core#", "schema": "https://schema.org/"}, "@graph": [{"@id": "urn:lab:application/practice", "@type": "Application", "skos:prefLabel": [{"@value": "실전 연습장", "@language": "ko"}, {"@value": "Practice simulator", "@language": "en"}], "skos:definition": "무대·표정 공방·조명실·진단 데스크", "schema:url": "https://adminmrobo.github.io/drawing_lab_01/practice/index.html#stage"}]}</script>
+<script type="application/json" id="refs-csl">[{"id": "hayashi_kubun_feelings", "title": "キャラの気持ちの描き方 — 表情・感情の表と裏を描き分けよう", "author": "林晃(Go office)・九分くりん", "year": 2017, "note": "2장까지의 원리(기분을 몸·머리·목·어깨로 그리기, 喜怒哀楽+驚虚, 기분의 밝음·어두움과 움직임·고요함, 눈의 각도·눈동자·눈꺼풀, 기분을 연출하는 빛과 그림자, p.11~70)를 참고. 책의 그림·문장·도식·구성 순서는 옮기지 않고 연구실 캐릭터와 실험으로 새로 구성"}, {"id": "lambert_1760", "title": "Photometria (Lambert's cosine law)", "author": "Johann Heinrich Lambert", "year": 1760, "note": "면의 밝기 = cos θ, 보이는 폭 = cos θ. https://en.wikipedia.org/wiki/Lambert%27s_cosine_law"}, {"id": "lewis_2014_blendshape", "title": "Practice and Theory of Blendshape Facial Models", "author": "J. P. Lewis, Ken Anjyo, Taehyun Rhee, Mengjie Zhang, Fred Pighin, Zhigang Deng", "year": 2014, "note": "Eurographics 2014 State of the Art Report — 표정 값(블렌드셰이프)을 가중합으로 섞는 방식"}, {"id": "ekman_1978_facs", "title": "Facial Action Coding System", "author": "Paul Ekman, Wallace V. Friesen", "year": 1978, "note": "얼굴 근육 움직임을 부위별 단위로 나눈 체계. 이 페이지는 학술적 분류가 아니라 눈썹·입 두 축으로 단순화해 씀"}, {"id": "lugmayr_2022_repaint", "title": "RePaint: Inpainting using Denoising Diffusion Probabilistic Models", "author": "Andreas Lugmayr et al.", "year": 2022, "note": "CVPR 2022. arXiv:2201.09865 — 가림 영역만 다시 그리는 방식"}, {"id": "rombach_2022_ldm", "title": "High-Resolution Image Synthesis with Latent Diffusion Models", "author": "Robin Rombach et al.", "year": 2022, "note": "CVPR 2022. arXiv:2112.10752 — 글 지시로 그림을 만드는 확산 모델(인페인팅 포함)"}, {"id": "prev_series", "title": "구조 먼저 보는 캐릭터 그리기 연구실 / 구조 먼저 그리기 연구실 01 · 옷장 편", "author": "안상선", "year": 2026, "note": "앞 시리즈. 구조·빛·주름 기초와 옷 주름. https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/ · https://adminmrobo.github.io/structure_first_drawing_lab_01/"}]</script>
+<script type="application/json" id="page-meta">{"title": "practice_index", "series": "绘画研究室 01 · 心情篇", "creator": [{"name": "안상선", "role": "author", "affiliation": "(주)M-Robo"}], "date": "2026-11-23", "version": "v1.0", "license": "캐릭터·그림 무단 사용 금지", "series_ko": "그리기 연구실 01 · 기분 편", "language": ["zh"], "translationOf": "index.html"}</script>
+<footer><div class="wrap">
+<h3>出处·参考</h3>
+<div class="tbl"><table><thead><tr><th>#</th><th>资料</th><th>用在何处</th></tr></thead><tbody><tr><td>[1]</td><td>林晃(Go office)・九分くりん (2017). キャラの気持ちの描き方 — 表情・感情の表と裏を描き分けよう</td><td>参考前两章的原理（用身体·头·颈·肩描绘心情，喜怒哀乐+惊虚，心情的明暗与动静，眼睛的角度·瞳孔·眼睑，用光与影渲染心情，p.11~70）。书中的图、文字、图示与章节顺序未作搬运，而是以研究室的角色与实验重新构成</td></tr><tr><td>[2]</td><td>Johann Heinrich Lambert (1760). Photometria (Lambert&#x27;s cosine law)</td><td>面的亮度 = cos θ，可见宽度 = cos θ。https://en.wikipedia.org/wiki/Lambert%27s_cosine_law</td></tr><tr><td>[3]</td><td>J. P. Lewis, Ken Anjyo, Taehyun Rhee, Mengjie Zhang, Fred Pighin, Zhigang Deng (2014). Practice and Theory of Blendshape Facial Models</td><td>Eurographics 2014 State of the Art Report — 以加权和混合表情值（blendshape）的方式</td></tr><tr><td>[4]</td><td>Paul Ekman, Wallace V. Friesen (1978). Facial Action Coding System</td><td>将面部肌肉运动按部位划分的体系。本页并非学术分类，而是简化为眉毛·嘴两个维度</td></tr><tr><td>[5]</td><td>Andreas Lugmayr et al. (2022). RePaint: Inpainting using Denoising Diffusion Probabilistic Models</td><td>CVPR 2022. arXiv:2201.09865 — 仅重绘被遮挡区域的方法</td></tr><tr><td>[6]</td><td>Robin Rombach et al. (2022). High-Resolution Image Synthesis with Latent Diffusion Models</td><td>CVPR 2022. arXiv:2112.10752 — 依文字指令生成图像的扩散模型（含修复）</td></tr><tr><td>[7]</td><td>安尚善 (2026). 先看结构的角色绘画研究室 / 先看结构的绘画研究室 01 · 衣柜篇</td><td>前作系列。结构·光·褶皱基础与衣物褶皱。https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/ · https://adminmrobo.github.io/structure_first_drawing_lab_01/</td></tr></tbody></table></div>
+<h3>示例值与说明用数字</h3>
+<p>颈部极限 70°、步幅比例（0.35·0.15）、眼睛张开角 30°、情绪基准值、下眼睑 15%、光强、遮挡区域大小、表情值的移动量（10px·8px）、各画风的夸张倍数、评审团分数，均为演示原理而设的示例值。实际数值因人、画风、工具而异。</p>
+<p>登场人物都是20多岁的成年研究员（博士是成年男性）。写实风格的画面是扮成角色的虚构成年模特，并非真实人物。不会生成与其他作品角色相似的画面。</p>
+<p>原理参考：林晃·九分くりん《キャラの気持ちの描き方》（p.11~70）。</p>
+<p>角色名称·设定·图画未经版权人安尚善许可不得使用。角色图：<a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>。</p>
+<p>撰文 · 安尚善（M-Robo 有限公司 CEO） · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者介绍</a> · 2026-11-23 · v1.0</p>
+<p><a href="../index.html">目录</a> · <a href="../01_body_mood.html">第1部分</a> · <a href="../02_six_emotions.html">第2部分</a> · <a href="../03_eyes.html">第3部分</a> · <a href="../04_light_mood.html">第4部分</a> · <a href="../05_ai_vfx.html">第5部分</a> · <a href="../06_failure_lab.html">第6部分</a> · <a href="../practice/index.html">第7部分 实战练习场</a> · <a href="https://github.com/adminmrobo/drawing_lab_01">仓库</a></p>
+</div></footer>
+<script src="../assets/panels.zh.js"></script>
+</body></html>
