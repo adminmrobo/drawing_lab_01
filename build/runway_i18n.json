@@ -1,0 +1,308 @@
+{
+ "en": {
+  "short": "Drawing Lab 01 · Mood",
+  "theme": "mood in the body · six emotions · eyes on a ball · light and mood",
+  "stage": "the end of the runway where the final pose is struck",
+  "parts": [
+   "Part 1 Mood in the body",
+   "Part 3 Eyes",
+   "Part 4 Light and mood"
+  ],
+  "rules": {
+   "haru": [
+    "Mood shows first in the angle of the head, neck and shoulders.",
+    "The further the arms leave the body, the bigger the feeling.",
+    "The mood reads from the silhouette even without the face."
+   ],
+   "sia": [
+    "Draw the eyes on a ball — the irises move together toward the gaze.",
+    "Change the mood with how much the upper lid covers the iris.",
+    "Holding back anger: closed mouth, only the brows move."
+   ],
+   "moa": [
+    "One light per mood — don't mix.",
+    "The stronger the feeling, the stronger the shadow contrast.",
+    "The fixed features stay when the emotion changes."
+   ]
+  },
+  "weak": [
+   "wrote the chin and shoulder angle as numbers for each emotion",
+   "wrote how much the lids cover as a ratio",
+   "paired one light with each emotion"
+  ],
+  "outfit": {
+   "haru": "yellow cardigan (joy)",
+   "sia": "black blazer (holding back anger)",
+   "moa": "pink knit dress (surprise)"
+  },
+  "comments": {
+   "x1": "Fixed features all match.",
+   "x2": "Sia's eyelids and Moa's light and shadow clearly improved in Set 2.",
+   "x3": "All three moods read from the silhouette alone.",
+   "teacher": "A vague rule like 'a light that fits the mood' became 'a cool camera flash from the front, a sharp shadow on the wall behind' — and the AI followed. The reinforcement had its biggest effect in this part."
+  },
+  "actual": {
+   "s1_haru": "Joy with both arms flung wide. Chin up, chest open",
+   "s1_sia": "Arms crossed. The face is calm rather than holding back anger",
+   "s1_moa": "Surprise, stepping back. No flash light or strong contrast",
+   "s2_haru": "Almost the same as Set 1",
+   "s2_sia": "Lowered lids and a tightly closed mouth. The held-back anger is clear now",
+   "s2_moa": "A sharp shadow on the wall behind. The surprise looks stronger"
+  }
+ },
+ "zh": {
+  "short": "绘画研究室 01 · 心情篇",
+  "theme": "身体的心情 · 六种情绪 · 球上的眼睛 · 光与心情",
+  "stage": "摆出最终姿势的T台尽头",
+  "parts": [
+   "第1部 身体的心情",
+   "第3部 眼睛",
+   "第4部 光与心情"
+  ],
+  "rules": {
+   "haru": [
+    "心情先从头、颈、肩的角度看出来。",
+    "手臂离身体越远，情绪越大。",
+    "看不到脸，只看剪影也读得出心情。"
+   ],
+   "sia": [
+    "眼睛画在球上 — 瞳孔一起朝视线方向移动。",
+    "用上眼睑盖住瞳孔的程度改变心情。",
+    "忍住怒气时闭着嘴，只动眉毛。"
+   ],
+   "moa": [
+    "一种心情配一种光 — 不混用。",
+    "情绪越强，阴影对比越大。",
+    "情绪变了，固定特征也不变。"
+   ]
+  },
+  "weak": [
+   "为每种情绪用数字写出下巴和肩的角度",
+   "用比例写出眼睑覆盖程度",
+   "每种情绪配一种光"
+  ],
+  "outfit": {
+   "haru": "黄色开衫（喜悦）",
+   "sia": "黑色西装外套（忍住怒气）",
+   "moa": "粉色针织连衣裙（惊讶）"
+  },
+  "comments": {
+   "x1": "固定特征全对。",
+   "x2": "Sia的眼睑和Moa的光影在第2组明显变好了。",
+   "x3": "三人只看剪影就读得出心情。",
+   "teacher": "把“配合心情的光”这种含糊的规则改成“前方闪起的冷色闪光、背后墙上的锐利阴影”，AI就照做了。这一篇里加强版的效果最大。"
+  },
+  "actual": {
+   "s1_haru": "双臂大大张开的喜悦。下巴抬起，胸口打开",
+   "s1_sia": "抱臂的姿势。脸是平静，而不是忍住怒气",
+   "s1_moa": "后退一步的惊讶。没有闪光和强烈对比",
+   "s2_haru": "和第1组几乎一样",
+   "s2_sia": "眼睑垂下，嘴紧闭。忍住怒气的脸变清楚了",
+   "s2_moa": "背后墙上出现锐利的阴影。惊讶显得更强"
+  }
+ },
+ "ja": {
+  "short": "描画研究室 01 · 気持ち編",
+  "theme": "体の気持ち · 6つの感情 · 球の上の目 · 光と気持ち",
+  "stage": "決めポーズをとるランウェイの端",
+  "parts": [
+   "第1部 体の気持ち",
+   "第3部 目",
+   "第4部 光と気持ち"
+  ],
+  "rules": {
+   "haru": [
+    "気持ちはまず頭・首・肩の角度に出る。",
+    "腕が体の外へ出るほど感情は大きい。",
+    "顔が見えなくてもシルエットだけで気持ちが読める。"
+   ],
+   "sia": [
+    "目は球の上に描く — 視線の方へ黒目が一緒に動く。",
+    "上まぶたが黒目を覆う量で気持ちを変える。",
+    "怒りをこらえるときは口を閉じ、眉だけ動かす。"
+   ],
+   "moa": [
+    "気持ちに合う光ひとつ — 混ぜない。",
+    "感情が強いほど影のコントラストも強く。",
+    "感情が変わっても固定値はそのまま。"
+   ]
+  },
+  "weak": [
+   "感情ごとにあごと肩の角度を数字で書いた",
+   "まぶたが覆う量を割合で書いた",
+   "感情ごとに光をひとつずつ組にした"
+  ],
+  "outfit": {
+   "haru": "黄色いカーディガン（喜び）",
+   "sia": "黒いブレザー（怒りをこらえる顔）",
+   "moa": "ピンクのニットワンピース（驚き）"
+  },
+  "comments": {
+   "x1": "固定値はすべて合っています。",
+   "x2": "シアのまぶたとモアの光と影が第2セットではっきり良くなりました。",
+   "x3": "3人ともシルエットだけで気持ちが読めます。",
+   "teacher": "「気持ちに合う光」のようなあいまいなルールを「正面からの冷たいフラッシュ、後ろの壁のくっきりした影」に変えたら従いました。この編で強化版の効果がいちばん大きいところです。"
+  },
+  "actual": {
+   "s1_haru": "両腕を大きく広げた喜び。あごが上がり胸が開く",
+   "s1_sia": "腕を組んだポーズ。顔は怒りをこらえるというより淡々としている",
+   "s1_moa": "一歩下がった驚き。フラッシュの光や強いコントラストはない",
+   "s2_haru": "第1セットとほぼ同じ",
+   "s2_sia": "まぶたが下がり、口をぎゅっと閉じた。怒りをこらえる顔がはっきりした",
+   "s2_moa": "後ろの壁にくっきりした影ができた。驚きが強く見える"
+  }
+ },
+ "ru": {
+  "short": "Лаборатория рисования 01 · Настроение",
+  "theme": "настроение тела · шесть эмоций · глаза на шаре · свет и настроение",
+  "stage": "конец подиума, где ставится финальная поза",
+  "parts": [
+   "Часть 1 Настроение тела",
+   "Часть 3 Глаза",
+   "Часть 4 Свет и настроение"
+  ],
+  "rules": {
+   "haru": [
+    "Настроение сначала видно по углу головы, шеи и плеч.",
+    "Чем дальше руки от тела, тем сильнее чувство.",
+    "Настроение читается по силуэту даже без лица."
+   ],
+   "sia": [
+    "Глаза рисуются на шаре — радужки вместе двигаются к взгляду.",
+    "Настроение меняется тем, насколько верхнее веко закрывает радужку.",
+    "Сдерживаемый гнев: рот закрыт, двигаются только брови."
+   ],
+   "moa": [
+    "Одно настроение — один свет, не смешивать.",
+    "Чем сильнее чувство, тем контрастнее тени.",
+    "Постоянные черты не меняются вместе с эмоцией."
+   ]
+  },
+  "weak": [
+   "для каждой эмоции записали углы подбородка и плеч числами",
+   "записали долю, на которую закрывают веки",
+   "каждой эмоции дали один свой свет"
+  ],
+  "outfit": {
+   "haru": "жёлтый кардиган (радость)",
+   "sia": "чёрный блейзер (сдерживаемый гнев)",
+   "moa": "розовое вязаное платье (удивление)"
+  },
+  "comments": {
+   "x1": "Постоянные черты все верны.",
+   "x2": "Веки Сии и свет с тенью у Моа в наборе 2 заметно улучшились.",
+   "x3": "У всех трёх настроение читается по одному силуэту.",
+   "teacher": "Расплывчатое «свет по настроению» заменили на «холодная вспышка спереди, резкая тень на стене сзади» — и ИИ выполнил. В этой части эффект усиления самый большой."
+  },
+  "actual": {
+   "s1_haru": "Радость с широко раскинутыми руками. Подбородок поднят, грудь раскрыта",
+   "s1_sia": "Руки скрещены. Лицо скорее спокойное, чем сдерживающее гнев",
+   "s1_moa": "Удивление, шаг назад. Нет ни вспышки, ни сильного контраста",
+   "s2_haru": "Почти как набор 1",
+   "s2_sia": "Веки опущены, рот плотно сжат. Сдерживаемый гнев стал ясным",
+   "s2_moa": "На стене сзади появилась резкая тень. Удивление выглядит сильнее"
+  }
+ },
+ "uz": {
+  "short": "Chizish laboratoriyasi 01 · Kayfiyat",
+  "theme": "tananing kayfiyati · olti his · shar ustidagi ko‘z · yorug‘lik va kayfiyat",
+  "stage": "yakuniy poza olinadigan podium oxiri",
+  "parts": [
+   "1-qism Tananing kayfiyati",
+   "3-qism Ko‘zlar",
+   "4-qism Yorug‘lik va kayfiyat"
+  ],
+  "rules": {
+   "haru": [
+    "Kayfiyat avval bosh, bo‘yin va yelka burchagida ko‘rinadi.",
+    "Qo‘llar tanadan qancha uzoqlashsa, his shuncha katta.",
+    "Yuz ko‘rinmasa ham kayfiyat siluetdan o‘qiladi."
+   ],
+   "sia": [
+    "Ko‘zni shar ustida chizing — qorachiqlar nigoh tomon birga siljiydi.",
+    "Yuqori qovoq qorachiqni qancha yopishi bilan kayfiyatni o‘zgartiring.",
+    "G‘azabni bosganda og‘iz yopiq, faqat qoshlar qimirlaydi."
+   ],
+   "moa": [
+    "Har kayfiyatga bitta yorug‘lik — aralashtirmang.",
+    "His qancha kuchli bo‘lsa, soya kontrasti shuncha kuchli.",
+    "His o‘zgarsa ham o‘zgarmas belgilar saqlanadi."
+   ]
+  },
+  "weak": [
+   "har bir his uchun iyak va yelka burchagini raqam bilan yozdik",
+   "qovoq yopish darajasini nisbat bilan yozdik",
+   "har bir hisga bitta yorug‘likni juftladik"
+  ],
+  "outfit": {
+   "haru": "sariq kardigan (quvonch)",
+   "sia": "qora blazer (g‘azabni bosish)",
+   "moa": "pushti to‘qilgan ko‘ylak (hayrat)"
+  },
+  "comments": {
+   "x1": "O‘zgarmas belgilarning hammasi to‘g‘ri.",
+   "x2": "Sianing qovoqlari va Moaning yorug‘-soyasi 2-to‘plamda yaqqol yaxshilandi.",
+   "x3": "Uchalasining kayfiyati faqat siluetdan o‘qiladi.",
+   "teacher": "«Kayfiyatga mos yorug‘lik» kabi noaniq qoidani «oldindan chaqnagan sovuq yorqin chiroq, orqa devorda keskin soya» deb o‘zgartirganimizda AI bajardi. Bu qismda kuchaytirishning ta'siri eng katta."
+  },
+  "actual": {
+   "s1_haru": "Ikki qo‘lini keng yoygan quvonch. Iyak ko‘tarilgan, ko‘krak ochiq",
+   "s1_sia": "Qo‘l qovushtirilgan. Yuz g‘azabni bosgandan ko‘ra xotirjam",
+   "s1_moa": "Bir qadam orqaga chekingan hayrat. Chaqnoq yorug‘lik va kuchli kontrast yo‘q",
+   "s2_haru": "1-to‘plam bilan deyarli bir xil",
+   "s2_sia": "Qovoqlar tushgan, og‘iz mahkam yopilgan. G‘azabni bosgan yuz aniq bo‘ldi",
+   "s2_moa": "Orqa devorda keskin soya paydo bo‘ldi. Hayrat kuchliroq ko‘rinadi"
+  }
+ },
+ "vi": {
+  "short": "Phòng vẽ 01 · Tâm trạng",
+  "theme": "tâm trạng của cơ thể · sáu cảm xúc · mắt trên quả cầu · ánh sáng và tâm trạng",
+  "stage": "cuối sàn diễn nơi tạo dáng kết",
+  "parts": [
+   "Phần 1 Tâm trạng cơ thể",
+   "Phần 3 Mắt",
+   "Phần 4 Ánh sáng và tâm trạng"
+  ],
+  "rules": {
+   "haru": [
+    "Tâm trạng lộ ra trước ở góc đầu, cổ và vai.",
+    "Tay càng rời xa thân, cảm xúc càng lớn.",
+    "Không thấy mặt, chỉ nhìn bóng dáng vẫn đọc được tâm trạng."
+   ],
+   "sia": [
+    "Vẽ mắt trên quả cầu — con ngươi cùng di chuyển theo ánh nhìn.",
+    "Thay đổi tâm trạng bằng mức mí trên che con ngươi.",
+    "Khi nén giận thì ngậm miệng, chỉ lông mày cử động."
+   ],
+   "moa": [
+    "Mỗi tâm trạng một ánh sáng — không trộn.",
+    "Cảm xúc càng mạnh, tương phản bóng càng lớn.",
+    "Đổi cảm xúc thì đặc điểm cố định vẫn giữ nguyên."
+   ]
+  },
+  "weak": [
+   "ghi góc cằm và vai bằng số cho từng cảm xúc",
+   "ghi mức mí che bằng tỉ lệ",
+   "ghép mỗi cảm xúc với một ánh sáng"
+  ],
+  "outfit": {
+   "haru": "cardigan vàng (vui)",
+   "sia": "blazer đen (nén giận)",
+   "moa": "váy len hồng (ngạc nhiên)"
+  },
+  "comments": {
+   "x1": "Đặc điểm cố định đều đúng.",
+   "x2": "Mí mắt của Sia và sáng tối của Moa tốt lên rõ ở bộ 2.",
+   "x3": "Cả ba đều đọc được tâm trạng chỉ qua bóng dáng.",
+   "teacher": "Đổi quy tắc mơ hồ như “ánh sáng hợp tâm trạng” thành “đèn flash lạnh lóe từ phía trước, bóng sắc nét trên tường sau” thì AI làm theo. Ở phần này bản tăng cường hiệu quả nhất."
+  },
+  "actual": {
+   "s1_haru": "Niềm vui với hai tay dang rộng. Cằm ngẩng, ngực mở",
+   "s1_sia": "Khoanh tay. Gương mặt điềm tĩnh hơn là đang nén giận",
+   "s1_moa": "Ngạc nhiên lùi một bước. Không có đèn flash hay tương phản mạnh",
+   "s2_haru": "Gần như bộ 1",
+   "s2_sia": "Mí mắt hạ xuống, miệng mím chặt. Vẻ nén giận đã rõ",
+   "s2_moa": "Tường phía sau có bóng sắc nét. Sự ngạc nhiên trông mạnh hơn"
+  }
+ }
+}
