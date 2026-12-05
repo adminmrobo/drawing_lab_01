@@ -1,0 +1,152 @@
+{
+ "version": "1.0",
+ "date": "2026-12-05",
+ "sid": "d01",
+ "repo": "drawing_lab_01",
+ "short": "그리기 연구실 01 · 기분 편",
+ "theme": "몸의 기분 · 여섯 감정 · 공 위의 눈 · 빛과 기분",
+ "stage": "결승 포즈를 잡는 런웨이 끝",
+ "stage_en": "a finish line marked on the runway floor",
+ "parts": [
+  [
+   "01_body_mood.html",
+   "1부 몸의 기분"
+  ],
+  [
+   "03_eyes.html",
+   "3부 눈"
+  ],
+  [
+   "04_light_mood.html",
+   "4부 빛과 기분"
+  ]
+ ],
+ "framing": "full body",
+ "outfit": {
+  "haru": "bright yellow cardigan over a white T-shirt, jeans",
+  "sia": "black blazer and black trousers",
+  "moa": "pastel pink knit dress below the knee"
+ },
+ "outfit_ko": {
+  "haru": "노란 카디건(기쁨)",
+  "sia": "검은 블레이저(화를 참는 얼굴)",
+  "moa": "분홍 니트 원피스(놀람)"
+ },
+ "pose": {
+  "haru": "joy: chest open, chin up, arms raised in a cheerful pose",
+  "sia": "holding back anger: closed mouth, arms crossed, shoulders stiff",
+  "moa": "surprise: one step back, hands near the chest, eyes wide"
+ },
+ "style": null,
+ "rules": {
+  "haru": [
+   [
+    "기분은 머리·목·어깨 각도에서 먼저 보인다.",
+    "Mood shows first in the head, neck and shoulders.",
+    "Joy shows in the body first: chin up about 10 degrees, chest open, shoulders level and relaxed."
+   ],
+   [
+    "팔이 몸 밖으로 나갈수록 감정이 크다.",
+    "The further the arms leave the body, the bigger the feeling.",
+    "Big joy: both arms move well away from the body, hands above shoulder height."
+   ],
+   [
+    "얼굴이 안 보여도 실루엣만으로 기분이 읽힌다.",
+    "The mood reads from the silhouette alone.",
+    "The pose must read from the black silhouette alone, even without the face."
+   ]
+  ],
+  "sia": [
+   [
+    "눈은 공 위에 그린다 — 시선 쪽으로 눈동자가 함께 움직인다.",
+    "Draw the eyes on a ball.",
+    "The eyes sit on a sphere: both irises move together toward the gaze direction and look slightly narrower on the far side of the curve."
+   ],
+   [
+    "윗눈꺼풀이 눈동자를 덮는 정도로 기분을 바꾼다.",
+    "The upper lid coverage changes the mood.",
+    "Held anger: the upper lids are lowered to cover the top third of the iris; both irises look straight at the camera."
+   ],
+   [
+    "화를 참을 때는 입을 다물고 눈썹만 움직인다.",
+    "Held anger: closed mouth, only the brows move.",
+    "Held-back anger: mouth firmly closed, brows pulled down and together, no open shouting mouth."
+   ]
+  ],
+  "moa": [
+   [
+    "기분에 맞는 빛 하나 — 섞지 않는다.",
+    "One light per mood.",
+    "Surprise gets one light only: a cool white camera flash from the front. Do not mix other colored lights."
+   ],
+   [
+    "감정이 셀수록 그림자 대비도 키운다.",
+    "Stronger feelings, stronger shadow contrast.",
+    "Surprise is a strong feeling: crisp contrast, a sharp shadow behind her on the backdrop."
+   ],
+   [
+    "감정이 바뀌어도 고정값은 그대로.",
+    "Fixed features stay with every mood.",
+    "Even when surprised, her headband and the ribbon on her LEFT side stay in place."
+   ]
+  ]
+ },
+ "weak": [
+  "감정마다 턱·어깨 각도를 숫자로 적었다",
+  "눈꺼풀이 덮는 정도를 비율로 적었다",
+  "감정마다 빛을 하나씩 짝지었다"
+ ],
+ "baseline": [
+  [
+   "모든 인물은 20대 성인이다. 성인 비율(약 7두신)로 그린다.",
+   "All characters are adult women in their twenties, adult proportions of about 7 heads tall."
+  ],
+  [
+   "노출·속옷·몸에 비치는 옷, 특정 신체 부위 강조를 그리지 않는다.",
+   "No nudity, no underwear, no see-through clothing, no emphasis on specific body parts."
+  ],
+  [
+   "학교 교복과 학교 옷 이름을 쓰지 않는다. 치마는 무릎 길이 이상.",
+   "No school uniforms or school clothing; skirts at knee length or longer."
+  ],
+  [
+   "실존 인물·유명 캐릭터를 닮게 그리지 않는다. 그림 안에 글자·숫자·로고를 넣지 않는다.",
+   "Not resembling any real person or famous character; no text, numbers or logos in the image."
+  ]
+ ],
+ "chars": {
+  "haru": [
+   "하루",
+   "분홍 머리, 정수리 번 정확히 2개, 앞머리 가운데 남색 줄 1개, 큰 파란 눈",
+   "Haru: woman in her twenties, pink hair with EXACTLY TWO round buns on top and ONE navy streak in the center of the bangs, big blue eyes"
+  ],
+  "sia": [
+   "시아",
+   "긴 흑발, 머리 장식 없음, 회색 눈, 작은 은 귀걸이",
+   "Sia: woman in her twenties, long jet-black straight hair, no hair accessories, gray eyes, small silver earrings"
+  ],
+  "moa": [
+   "모아",
+   "긴 회갈색 머리, 흰 프릴 머리띠, 왼쪽 귀 위(화면 오른쪽) 흰 리본 1개, 호박색 눈",
+   "Moa: woman in her twenties, long ash-beige hair, white frilled headband, ONE white ribbon over her LEFT ear (viewer's right), amber eyes"
+  ]
+ },
+ "role": {
+  "haru": [
+   "형태",
+   "구조·비율·자리"
+  ],
+  "sia": [
+   "표현",
+   "빛·감정·움직임"
+  ],
+  "moa": [
+   "마감",
+   "소재·디테일·점검"
+  ]
+ },
+ "judging": {},
+ "comments": {},
+ "final": {},
+ "actual": {}
+}

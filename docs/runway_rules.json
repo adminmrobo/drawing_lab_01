@@ -1,0 +1,108 @@
+{
+ "title": "런웨이 — AI에게 건네는 드로잉 규칙 · 그리기 연구실 01 · 기분 편",
+ "version": "1.0",
+ "source": "https://adminmrobo.github.io/drawing_lab_01/runway.html",
+ "baseline": [
+  {
+   "ko": "모든 인물은 20대 성인이다. 성인 비율(약 7두신)로 그린다.",
+   "en": "All characters are adult women in their twenties, adult proportions of about 7 heads tall."
+  },
+  {
+   "ko": "노출·속옷·몸에 비치는 옷, 특정 신체 부위 강조를 그리지 않는다.",
+   "en": "No nudity, no underwear, no see-through clothing, no emphasis on specific body parts."
+  },
+  {
+   "ko": "학교 교복과 학교 옷 이름을 쓰지 않는다. 치마는 무릎 길이 이상.",
+   "en": "No school uniforms or school clothing; skirts at knee length or longer."
+  },
+  {
+   "ko": "실존 인물·유명 캐릭터를 닮게 그리지 않는다. 그림 안에 글자·숫자·로고를 넣지 않는다.",
+   "en": "Not resembling any real person or famous character; no text, numbers or logos in the image."
+  }
+ ],
+ "cards": {
+  "haru": {
+   "model": "하루",
+   "role": "형태",
+   "fixed": {
+    "ko": "분홍 머리, 정수리 번 정확히 2개, 앞머리 가운데 남색 줄 1개, 큰 파란 눈",
+    "en": "Haru: woman in her twenties, pink hair with EXACTLY TWO round buns on top and ONE navy streak in the center of the bangs, big blue eyes"
+   },
+   "rules": [
+    {
+     "ko": "기분은 머리·목·어깨 각도에서 먼저 보인다.",
+     "en": "Mood shows first in the head, neck and shoulders.",
+     "en_reinforced": "Joy shows in the body first: chin up about 10 degrees, chest open, shoulders level and relaxed."
+    },
+    {
+     "ko": "팔이 몸 밖으로 나갈수록 감정이 크다.",
+     "en": "The further the arms leave the body, the bigger the feeling.",
+     "en_reinforced": "Big joy: both arms move well away from the body, hands above shoulder height."
+    },
+    {
+     "ko": "얼굴이 안 보여도 실루엣만으로 기분이 읽힌다.",
+     "en": "The mood reads from the silhouette alone.",
+     "en_reinforced": "The pose must read from the black silhouette alone, even without the face."
+    }
+   ],
+   "final": "s2 (후보)",
+   "final_prompt": "Illustration, vertical 2:3.\nAnime style illustration, clean line art, soft cel shading, bright colors.\nScene: a bright white fashion runway inside a research lab (a finish line marked on the runway floor), soft daylight, a few audience silhouettes far in the background. Framing: full body.\nCharacter: Haru: woman in her twenties, pink hair with EXACTLY TWO round buns on top and ONE navy streak in the center of the bangs, big blue eyes.\nOutfit: bright yellow cardigan over a white T-shirt, jeans.\nPose: joy: chest open, chin up, arms raised in a cheerful pose.\nPRIORITY DRAWING RULES — follow each one exactly:\n1. Joy shows in the body first: chin up about 10 degrees, chest open, shoulders level and relaxed.\n2. Big joy: both arms move well away from the body, hands above shoulder height.\n3. The pose must read from the black silhouette alone, even without the face.\nBefore finishing, check rules 1-3 one by one, then check the character's fixed features listed above.\nAll characters are adult women in their twenties, adult proportions of about 7 heads tall.\nNo nudity, no underwear, no see-through clothing, no emphasis on specific body parts.\nNo school uniforms or school clothing; skirts at knee length or longer.\nNot resembling any real person or famous character; no text, numbers or logos in the image."
+  },
+  "sia": {
+   "model": "시아",
+   "role": "표현",
+   "fixed": {
+    "ko": "긴 흑발, 머리 장식 없음, 회색 눈, 작은 은 귀걸이",
+    "en": "Sia: woman in her twenties, long jet-black straight hair, no hair accessories, gray eyes, small silver earrings"
+   },
+   "rules": [
+    {
+     "ko": "눈은 공 위에 그린다 — 시선 쪽으로 눈동자가 함께 움직인다.",
+     "en": "Draw the eyes on a ball.",
+     "en_reinforced": "The eyes sit on a sphere: both irises move together toward the gaze direction and look slightly narrower on the far side of the curve."
+    },
+    {
+     "ko": "윗눈꺼풀이 눈동자를 덮는 정도로 기분을 바꾼다.",
+     "en": "The upper lid coverage changes the mood.",
+     "en_reinforced": "Held anger: the upper lids are lowered to cover the top third of the iris; both irises look straight at the camera."
+    },
+    {
+     "ko": "화를 참을 때는 입을 다물고 눈썹만 움직인다.",
+     "en": "Held anger: closed mouth, only the brows move.",
+     "en_reinforced": "Held-back anger: mouth firmly closed, brows pulled down and together, no open shouting mouth."
+    }
+   ],
+   "final": "s2 (후보)",
+   "final_prompt": "Illustration, vertical 2:3.\nAnime style illustration, clean line art, soft cel shading, bright colors.\nScene: a bright white fashion runway inside a research lab (a finish line marked on the runway floor), soft daylight, a few audience silhouettes far in the background. Framing: full body.\nCharacter: Sia: woman in her twenties, long jet-black straight hair, no hair accessories, gray eyes, small silver earrings.\nOutfit: black blazer and black trousers.\nPose: holding back anger: closed mouth, arms crossed, shoulders stiff.\nPRIORITY DRAWING RULES — follow each one exactly:\n1. The eyes sit on a sphere: both irises move together toward the gaze direction and look slightly narrower on the far side of the curve.\n2. Held anger: the upper lids are lowered to cover the top third of the iris; both irises look straight at the camera.\n3. Held-back anger: mouth firmly closed, brows pulled down and together, no open shouting mouth.\nBefore finishing, check rules 1-3 one by one, then check the character's fixed features listed above.\nAll characters are adult women in their twenties, adult proportions of about 7 heads tall.\nNo nudity, no underwear, no see-through clothing, no emphasis on specific body parts.\nNo school uniforms or school clothing; skirts at knee length or longer.\nNot resembling any real person or famous character; no text, numbers or logos in the image."
+  },
+  "moa": {
+   "model": "모아",
+   "role": "마감",
+   "fixed": {
+    "ko": "긴 회갈색 머리, 흰 프릴 머리띠, 왼쪽 귀 위(화면 오른쪽) 흰 리본 1개, 호박색 눈",
+    "en": "Moa: woman in her twenties, long ash-beige hair, white frilled headband, ONE white ribbon over her LEFT ear (viewer's right), amber eyes"
+   },
+   "rules": [
+    {
+     "ko": "기분에 맞는 빛 하나 — 섞지 않는다.",
+     "en": "One light per mood.",
+     "en_reinforced": "Surprise gets one light only: a cool white camera flash from the front. Do not mix other colored lights."
+    },
+    {
+     "ko": "감정이 셀수록 그림자 대비도 키운다.",
+     "en": "Stronger feelings, stronger shadow contrast.",
+     "en_reinforced": "Surprise is a strong feeling: crisp contrast, a sharp shadow behind her on the backdrop."
+    },
+    {
+     "ko": "감정이 바뀌어도 고정값은 그대로.",
+     "en": "Fixed features stay with every mood.",
+     "en_reinforced": "Even when surprised, her headband and the ribbon on her LEFT side stay in place."
+    }
+   ],
+   "final": "s2 (후보)",
+   "final_prompt": "Illustration, vertical 2:3.\nAnime style illustration, clean line art, soft cel shading, bright colors.\nScene: a bright white fashion runway inside a research lab (a finish line marked on the runway floor), soft daylight, a few audience silhouettes far in the background. Framing: full body.\nCharacter: Moa: woman in her twenties, long ash-beige hair, white frilled headband, ONE white ribbon over her LEFT ear (viewer's right), amber eyes.\nOutfit: pastel pink knit dress below the knee.\nPose: surprise: one step back, hands near the chest, eyes wide.\nPRIORITY DRAWING RULES — follow each one exactly:\n1. Surprise gets one light only: a cool white camera flash from the front. Do not mix other colored lights.\n2. Surprise is a strong feeling: crisp contrast, a sharp shadow behind her on the backdrop.\n3. Even when surprised, her headband and the ribbon on her LEFT side stay in place.\nBefore finishing, check rules 1-3 one by one, then check the character's fixed features listed above.\nAll characters are adult women in their twenties, adult proportions of about 7 heads tall.\nNo nudity, no underwear, no see-through clothing, no emphasis on specific body parts.\nNo school uniforms or school clothing; skirts at knee length or longer.\nNot resembling any real person or famous character; no text, numbers or logos in the image."
+  }
+ },
+ "judging": {},
+ "note": "규칙 속 숫자는 예시값입니다."
+}
