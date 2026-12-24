@@ -69,3 +69,5 @@ dict(id="rim",key="stm_rim",img="p4_haru_rim_light",name="어둠 속 하루 — 
  fix=("얼굴이 생각보다 밝아 역광 느낌이 약합니다.","The face and the front of the clothes are two steps darker than the rim light."),
  to="박사로 옮기기",who=DOC+", wearing a long white lab coat and black trousers",ref="doctor_sheet.png",why="테두리 빛이 짧은 머리와 안경에서는 어디에 생기는지 봅니다."),
 ]
+FR = {"joy":"Framing: full body, head to toe inside the frame.","stiff":"Framing: full body, head to toe inside the frame.","rim":"Framing: full body, head to toe inside the frame.","bow":None}
+for _i in ITEMS: _i["fr"] = FR.get(_i["id"], "Framing: upper body from the top of the head to the waist, the figure fills the picture; not a full-body picture.")
