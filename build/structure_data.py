@@ -71,3 +71,18 @@ dict(id="rim",key="stm_rim",img="p4_haru_rim_light",name="어둠 속 하루 — 
 ]
 FR = {"joy":"Framing: full body, head to toe inside the frame.","stiff":"Framing: full body, head to toe inside the frame.","rim":"Framing: full body, head to toe inside the frame.","bow":None}
 for _i in ITEMS: _i["fr"] = FR.get(_i["id"], "Framing: upper body from the top of the head to the waist, the figure fills the picture; not a full-body picture.")
+# 결과
+for _i in ITEMS:
+    if _i["id"] == "pout": _i["g"] = [x for x in _i["s"] if not (x[0] == "path" and x[2] == "out")]
+RES = {
+  'joy': ('=', '두 그림 모두 두 손을 모으고 한 발을 내디뎌 기쁨으로 읽힙니다. 어깨가 들린 정도는 A가 더 크고, 두 다리의 자리는 B가 구조도에 가깝습니다. B에는 요청하지 않은 노란 테두리 빛이 생겼습니다. 구조도 설명에 적은 ‘빛’ 낱말을 따라간 것으로 보입니다.'),
+  'stiff': ('B', '차렷이던 하루가 손을 흔들고 한쪽 다리에 몸을 실었습니다. 두 그림 모두 성공이지만 팔과 다리의 자리는 B가 구조도와 거의 겹칩니다. A는 몸을 더 크게 기울여 활기가 넘칩니다. 실패한 그림의 뼈대를 고쳐 넣는 방법이 통했습니다.'),
+  'bow': ('=', '둘 다 허리부터 숙이고 무릎도 조금 굽혔습니다. 바지를 입혀 무릎이 보이니 미안한 마음이 더 잘 읽힙니다. B는 얼굴이 살짝 이쪽을 향해 완전한 옆모습은 A가 더 잘 지켰습니다.'),
+  'rim': ('B', 'B는 어두운 배경에서 머리와 어깨, 자락의 윤곽만 하얗게 빛납니다. A는 배경이 밝게 나와 테두리 빛이 묻혔습니다. 요청문 끝에 밝은 배경을 적는 공통 문장이 남아 있던 탓으로, 어두운 장면에서는 이 문장을 빼야 합니다.'),
+}
+for _i in ITEMS: _i["res"] = RES.get(_i["id"])
+for _i in ITEMS:
+    if _i["id"] in ['joy', 'stiff', 'rim']: _i["frb"] = False
+OLD = {"warm":("st01_warm_try1","상반신을 그린 구조도인데 온몸이 나왔고, 다리도 크게 벌어졌습니다. 구도를 문장에 적지 않아 AI가 나머지 몸을 지어낸 것입니다. 감은 눈, 모은 손, 왼쪽 위의 빛은 잘 옮겨졌습니다. 구도 줄을 넣어 다시 만들고 있습니다.")}
+for _i in ITEMS: _i["old"] = OLD.get(_i["id"])
+META["found"] = ['네 장을 먼저 견주어 보니', '기분을 몸으로 보여 주는 그림은 문장만으로도 잘 나왔습니다. 구조도는 손과 다리의 정확한 자리를 정할 때 도움이 되었습니다.', '실패한 그림을 고칠 때 쓰임새가 분명했습니다. 굳은 몸의 뼈대에서 팔 하나와 다리 하나만 풀어 주면 같은 인물, 같은 웃음을 유지하면서 자세만 바꿀 수 있습니다.', '한 문장에 한 번씩만 만들어 본 결과입니다. 다시 만들면 달라질 수 있습니다.']
